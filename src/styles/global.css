@@ -498,14 +498,29 @@ main {
 
 .site-footer {
   padding: 2rem 0 3rem;
+  background: #0b1220;
 }
 
 .footer-inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid var(--border);
   padding-top: 1.5rem;
+}
+
+.footer-brand img {
+  width: 140px;
+  height: auto;
+}
+
+.footer-copy {
+  text-align: right;
+}
+
+.footer-copy p {
+  margin: 0.25rem 0;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .mobile-menu-toggle {
@@ -614,6 +629,10 @@ main {
 
   .hero-grid {
     gap: 2rem;
+  }
+
+  .footer-copy {
+    text-align: left;
   }
 
   .feature-grid,
