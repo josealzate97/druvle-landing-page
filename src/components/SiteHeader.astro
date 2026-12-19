@@ -24,12 +24,13 @@ const navItems = [
         class="mobile-menu-toggle"
         aria-label="Abrir menú"
         aria-expanded="false"
+        aria-controls="primary-navigation"
       >
         <i class="fas fa-bars"></i>
       </button>
     </div>
 
-    <nav class="nav-menu" aria-label="Navegación principal">
+    <nav id="primary-navigation" class="nav-menu" aria-label="Navegación principal">
       {
         navItems.map((item) => (
           <a

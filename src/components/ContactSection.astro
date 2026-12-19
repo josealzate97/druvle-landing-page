@@ -2,29 +2,72 @@
 interface Props {
   title?: string;
   subtitle?: string;
-  ctaLabel?: string;
-  email?: string;
+  id?: string;
+  formId?: string;
 }
 
 const {
-  title = "¿Quieres ver Druvle en acción?",
-  subtitle = "Cuéntanos tu operación y armamos una demo o propuesta ajustada a tu inventario.",
-  ctaLabel = "Solicitar contacto",
-  email = "hola@druvle.com",
+  title = "Hablemos de tu operación",
+  subtitle = "Cuéntanos qué necesitas y te ayudaremos a encontrar la solución adecuada para tu negocio.",
+  id = "contacto",
+  formId = "contact-form",
 } = Astro.props;
 ---
 
-<section class="contact-section" id="contacto">
-  <div class="container contact-card">
-    <div>
+<section class="contact-section" id={id}>
+  <div class="container contact-form-card">
+    <div class="contact-form-intro">
       <p class="eyebrow">Contacto</p>
       <h2>{title}</h2>
       <p>{subtitle}</p>
+      <p>
+        Nuestro equipo puede ayudarte a conocer los productos, revisar tu caso
+        o preparar una demostración para tu negocio.
+      </p>
     </div>
 
-    <div class="contact-actions">
-      <a class="button button-dark" href={`mailto:${email}`}>{ctaLabel}</a>
-      <a class="button button-ghost" href="/planes">Ver planes</a>
-    </div>
+    <form class="contact-form" id={formId} action="#" method="get">
+      <div class="form-field">
+        <label for={`${formId}-name`}>Nombre</label>
+        <input id={`${formId}-name`} name="nombre" type="text" autocomplete="name" required />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-email`}>Correo electrónico</label>
+        <input id={`${formId}-email`} name="correo" type="email" autocomplete="email" required />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-phone`}>Teléfono <span>(opcional)</span></label>
+        <input id={`${formId}-phone`} name="telefono" type="tel" autocomplete="tel" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-reason`}>¿Cómo podemos ayudarte?</label>
+        <select id={`${formId}-reason`} name="motivo" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="producto">Quiero más información sobre un producto</option>
+          <option value="demo">Quiero solicitar una demo</option>
+          <option value="asesoria">Quiero recibir asesoría</option>
+          <option value="otro">Otro motivo</option>
+        </select>
+      </div>
+
+      <div class="form-checks-row">
+        <label class="form-consent">
+          <input type="checkbox" name="acepta-datos" required />
+          <span>Acepto el tratamiento de mis datos personales.</span>
+        </label>
+
+        <label class="form-captcha">
+          <input type="checkbox" name="verificacion" required />
+          <span>No soy un robot</span>
+          <span class="captcha-mark" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+        </label>
+      </div>
+
+      <button class="contact-submit" type="submit">Enviar mensaje</button>
+      <p class="form-note">Al enviar, aceptas que podamos contactarte sobre tu solicitud.</p>
+    </form>
   </div>
 </section>
