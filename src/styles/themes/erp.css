@@ -1,0 +1,7 @@
+main[data-product-theme="erp"] {
+  --brand: #2563eb;
+  --brand-2: #1d4ed8;
+  --product-soft: #eff6ff;
+  --product-border: rgba(37, 99, 235, 0.2);
+  --product-strong: #1e3a8a;
+}

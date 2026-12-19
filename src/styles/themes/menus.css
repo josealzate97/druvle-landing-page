@@ -1,0 +1,7 @@
+main[data-product-theme="menus"] {
+  --brand: #ea580c;
+  --brand-2: #c2410c;
+  --product-soft: #fff7ed;
+  --product-border: rgba(234, 88, 12, 0.22);
+  --product-strong: #7c2d12;
+}

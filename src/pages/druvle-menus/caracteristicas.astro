@@ -3,6 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactSection from "../../components/ContactSection.astro";
+import ProductBreadcrumbs from "../../components/ProductBreadcrumbs.astro";
+import "../../styles/themes/menus.css";
 
 const features = [
   { title: "Menú digital", text: "Organiza la oferta de productos de tu negocio en una experiencia clara para tus clientes." },
@@ -17,9 +19,10 @@ const features = [
   description="Conoce las características de Druvle Menú, una solución para organizar menús y conectarlos con el inventario."
 >
   <SiteHeader />
-  <main>
+  <main data-product-theme="menus">
     <section class="section">
       <div class="container">
+        <ProductBreadcrumbs product="menus" productLabel="Druvle Menú" />
         <div class="section-title">
           <p class="eyebrow">Druvle Menú · Características</p>
           <h1>Una experiencia de menú conectada con tu operación.</h1>

@@ -3,6 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import Footer from "../../components/Footer.astro";
 import ContactSection from "../../components/ContactSection.astro";
+import ProductBreadcrumbs from "../../components/ProductBreadcrumbs.astro";
+import "../../styles/themes/deportes.css";
 
 const highlights = [
   { title: "Gestión organizada", text: "Centraliza la información de tu organización deportiva en un espacio fácil de consultar." },
@@ -17,9 +19,10 @@ const highlights = [
   description="Conoce Druvle Deportes, una solución de software en desarrollo para clubes, escuelas y organizaciones deportivas."
 >
   <SiteHeader />
-  <main>
+  <main data-product-theme="deportes">
     <section class="section">
       <div class="container">
+        <ProductBreadcrumbs product="deportes" productLabel="Druvle Deportes" />
         <div class="section-title">
           <p class="eyebrow">Próximamente · Druvle Deportes</p>
           <h1>Más claridad para gestionar organizaciones deportivas.</h1>

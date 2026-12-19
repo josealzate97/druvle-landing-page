@@ -1,0 +1,7 @@
+main[data-product-theme="deportes"] {
+  --brand: #16a34a;
+  --brand-2: #15803d;
+  --product-soft: #f0fdf4;
+  --product-border: rgba(22, 163, 74, 0.22);
+  --product-strong: #14532d;
+}
