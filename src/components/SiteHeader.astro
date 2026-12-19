@@ -2,11 +2,17 @@
 const currentPath = new URL(Astro.request.url).pathname;
 
 const navItems = [
-  { href: "/", label: "Inicio" },
-  { href: "/products", label: "Productos" },
   { href: "/about-us", label: "Sobre Nosotros" },
   { href: "/#contacto", label: "Contacto" },
 ];
+
+const productItems = [
+  { href: "/druvle-erp", label: "Druvle ERP" },
+  { href: "/druvle-deportes", label: "Druvle Deportes" },
+  { href: "/druvle-menus", label: "Druvle Menú" },
+];
+
+const isProductArea = currentPath.startsWith("/druvle-");
 ---
 
 <header class="site-header">
@@ -31,6 +37,23 @@ const navItems = [
     </div>
 
     <nav id="primary-navigation" class="nav-menu" aria-label="Navegación principal">
+      <a href="/" class={`nav-link ${currentPath === "/" ? "active" : ""}`}>Inicio</a>
+      <div class={`nav-item nav-item--products ${currentPath === "/products" || isProductArea ? "active" : ""}`}>
+        <a
+          class={`nav-link ${currentPath === "/products" || isProductArea ? "active" : ""}`}
+          href="/products"
+        >Productos</a>
+        <button class="submenu-toggle" type="button" aria-label="Mostrar productos" aria-expanded="false">
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav-submenu" aria-label="Soluciones Druvle">
+          {productItems.map((item) => (
+            <a class="nav-submenu-link" href={item.href} aria-current={currentPath.startsWith(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
       {
         navItems.map((item) => (
           <a

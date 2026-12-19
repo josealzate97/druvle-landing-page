@@ -1,0 +1,37 @@
+---
+interface Props {
+  product: "erp" | "deportes" | "menus";
+  productLabel: string;
+}
+
+const { product, productLabel } = Astro.props;
+const path = new URL(Astro.request.url).pathname.replace(/\/$/, "");
+const basePath = `/druvle-${product}`;
+const subpage = path.slice(basePath.length).replace(/^\//, "");
+const subpageLabels: Record<string, string> = {
+  caracteristicas: "Características",
+  planes: "Planes",
+};
+const items = [
+  { label: "Inicio", href: "/" },
+  { label: "Productos", href: "/products" },
+  { label: productLabel, href: basePath },
+  ...(subpage && subpageLabels[subpage]
+    ? [{ label: subpageLabels[subpage], href: path }]
+    : []),
+];
+---
+
+<nav class={`product-breadcrumb product-breadcrumb--${product}`} aria-label="Miga de pan">
+  <ol>
+    {items.map((item, index) => (
+      <li aria-current={index === items.length - 1 ? "page" : undefined}>
+        {index === items.length - 1 ? (
+          <span>{item.label}</span>
+        ) : (
+          <a href={item.href}>{item.label}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

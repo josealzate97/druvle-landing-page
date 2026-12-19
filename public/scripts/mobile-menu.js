@@ -3,6 +3,15 @@
   const navMenu = document.querySelector(".nav-menu");
   const backdrop = document.querySelector(".mobile-nav-backdrop");
   const icon = toggle ? toggle.querySelector("i") : null;
+  const submenuToggle = document.querySelector(".submenu-toggle");
+  const productNavItem = document.querySelector(".nav-item--products");
+
+  submenuToggle?.addEventListener("click", () => {
+    const expanded = submenuToggle.getAttribute("aria-expanded") === "true";
+    submenuToggle.setAttribute("aria-expanded", String(!expanded));
+    submenuToggle.setAttribute("aria-label", expanded ? "Mostrar productos" : "Ocultar productos");
+    productNavItem?.classList.toggle("submenu-open", !expanded);
+  });
 
   const setMenuOpen = (open) => {
     toggle?.setAttribute("aria-expanded", String(open));
@@ -24,9 +33,12 @@
 
     // Cerrar menú al hacer click en un link
     const navLinks = document.querySelectorAll(".nav-link");
-    navLinks.forEach((link) => {
+    const submenuLinks = document.querySelectorAll(".nav-submenu-link");
+    [...navLinks, ...submenuLinks].forEach((link) => {
       link.addEventListener("click", () => {
         setMenuOpen(false);
+        submenuToggle?.setAttribute("aria-expanded", "false");
+        productNavItem?.classList.remove("submenu-open");
       });
     });
 
