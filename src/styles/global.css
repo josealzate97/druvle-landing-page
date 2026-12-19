@@ -572,9 +572,10 @@ main {
 }
 
 .contact-submit {
-  justify-self: end;
-  min-height: 50px;
-  padding: 0.8rem 1.5rem;
+  justify-self: center;
+  min-width: min(100%, 260px);
+  min-height: 58px;
+  padding: 1rem 2rem;
   border: 0;
   border-radius: 10px;
   background: #142d58;
@@ -912,7 +913,7 @@ main {
   }
 
   .contact-submit {
-    justify-self: stretch;
+    justify-self: center;
   }
 
   .site-header {
