@@ -1,0 +1,68 @@
+---
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  eyebrow = "Un ecosistema, múltiples soluciones",
+  title = "Software pensado para cada forma de trabajar",
+  subtitle = "Conoce las herramientas de Druvle y encuentra la que mejor acompaña tu operación.",
+} = Astro.props;
+
+const products = [
+  {
+    icon: "fa-boxes-stacked",
+    status: "Disponible",
+    name: "Druvle ERP",
+    description: "Organiza existencias, compras y movimientos desde una plataforma clara y fácil de usar.",
+    href: "/druvle-erp",
+    link: "Explorar inventario",
+    style: "product-card--inventory",
+  },
+  {
+    icon: "fa-futbol",
+    status: "Próximamente",
+    name: "Druvle Deportes",
+    description: "Una solución en desarrollo para acompañar la gestión de clubes, escuelas y espacios deportivos.",
+    href: "#contacto",
+    link: "Quiero saber más",
+    style: "product-card--sports",
+  },
+  {
+    icon: "fa-utensils",
+    status: "Próximamente",
+    name: "Druvle Menú",
+    description: "Conecta tu menú con la operación para gestionar productos y atender pedidos con agilidad.",
+    href: "#contacto",
+    link: "Quiero saber más",
+    style: "product-card--menu",
+  },
+];
+---
+
+<div class="container">
+  <div class="section-title solutions-heading">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    <p>{subtitle}</p>
+  </div>
+  <div class="product-grid">
+    {
+      products.map((product) => (
+        <article class={`product-card ${product.style}`}>
+          <div class="product-card-topline">
+            <span class="product-icon"><i class={`fas ${product.icon}`}></i></span>
+            <span class="product-status">{product.status}</span>
+          </div>
+          <h3 class="product-card-title">{product.name}</h3>
+          <p>{product.description}</p>
+          <a href={product.href} class="product-link">
+            {product.link}<i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</div>

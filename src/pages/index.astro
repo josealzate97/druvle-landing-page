@@ -3,33 +3,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Footer from "../components/Footer.astro";
 import ContactSection from "../components/ContactSection.astro";
-
-const stats = [
-  { value: "+100%", label: "Visibilidad del inventario en una sola vista" },
-  { value: "+24/7", label: "Control sobre movimientos, entradas y salidas" },
-  { value: "0 fricción", label: "Para equipos que necesitan operar rápido" },
-];
+import ProductCards from "../components/ProductCards.astro";
 
 const highlights = [
-  "Control de stock en tiempo real",
-  "Alertas de reposición",
-  "Panel claro para compras y ventas",
-  "Historial por usuario y producto",
-  "Reportes para decisiones rápidas",
-  "Diseñado para crecer con tu operación",
+  { icon: "fa-layer-group", title: "Soluciones conectadas", text: "Productos digitales que se adaptan a los procesos de cada industria." },
+  { icon: "fa-wand-magic-sparkles", title: "Experiencias simples", text: "Interfaces claras para que cada equipo trabaje con confianza y agilidad." },
+  { icon: "fa-chart-line", title: "Decisiones con datos", text: "Información útil para entender la operación y avanzar con claridad." },
+  { icon: "fa-shield-halved", title: "Control y trazabilidad", text: "Herramientas confiables para seguir cada proceso de principio a fin." },
 ];
 
-const clients = [
-  { name: "PHILIPS", id: "philips" },
-  { name: "Siemens", id: "siemens" },
-  { name: "DM", id: "dm" },
-  { name: "Paysafe", id: "paysafe" },
-];
 ---
 
 <BaseLayout
   title="Druvle"
-  description="Druvle, Un ecosistema, múltiples soluciones"
+  description="Druvle crea soluciones de software para simplificar y hacer crecer negocios de distintas industrias."
 >
   <SiteHeader />
 
@@ -37,59 +24,47 @@ const clients = [
     <section class="hero">
       <div class="container hero-center">
         <div class="hero-content">
-          <h1>Ordena tu inventario con una vista clara, rápida y confiable.</h1>
+          <p class="eyebrow">Software que impulsa tu operación</p>
+          <h1>Soluciones digitales creadas para hacer avanzar tu negocio.</h1>
 
           <p class="hero-lead">
-            Druvle centraliza el control de stock, compras, ventas y alertas
-            para que tu equipo reduzca errores y tome decisiones con datos
-            reales.
+            Creamos plataformas prácticas para resolver retos reales de cada
+            industria. Explora nuestras soluciones para inventario, deportes y
+            restaurantes, diseñadas para crecer junto a tu negocio.
           </p>
 
           <div class="hero-actions">
-            <a class="button button-dark" href="/planes">Comenzar ahora</a>
+            <a class="button button-dark" href="#soluciones">Conoce nuestras soluciones</a>
             <a class="button button-ghost" href="/#contacto">Pedir una demo</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="stats-grid">
-          {
-            stats.map((stat) => (
-              <article class="stat-card">
-                <strong>{stat.value}</strong>
-                <p>{stat.label}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
+    <section class="section solutions-section" id="soluciones">
+      <ProductCards />
     </section>
 
     <section class="section tech-section">
       <div class="container">
         <div class="tech-content">
-          <p class="eyebrow">Nuestra tecnología</p>
-          <h2>Construida para resolver desafíos del mundo real</h2>
+          <p class="eyebrow">Cómo creamos software</p>
+          <h2>Tecnología útil, cercana y lista para crecer contigo</h2>
           <p>
-            Ya sea que busques reducir costos de inventario, eliminar errores
-            manuales, o simplemente operar con más velocidad, tu equipo será
-            capaz de hacerlo con Druvle. Diseñado para empresas que necesitan
-            controlar, escalar y crecer.
+            En Druvle convertimos necesidades cotidianas en herramientas
+            digitales fáciles de adoptar. Combinamos procesos claros, diseño
+            intuitivo y tecnología flexible para ayudar a los equipos a trabajar
+            mejor hoy y prepararse para lo que viene.
           </p>
         </div>
 
         <div class="feature-grid">
           {
             highlights.map((item) => (
-              <article class="feature-card">
-                <h3>{item}</h3>
-                <p>
-                  Herramientas diseñadas para explicar valor sin saturar,
-                  manteniendo una experiencia ágil en desktop y móvil.
-                </p>
+              <article class="feature-card technology-card">
+                <span class="technology-icon"><i class={`fas ${item.icon}`}></i></span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </article>
             ))
           }

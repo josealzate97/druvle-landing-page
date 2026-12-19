@@ -405,6 +405,157 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.solutions-section {
+  padding-top: 4rem;
+}
+
+.solutions-heading {
+  max-width: 48rem;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+
+.solutions-heading h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.12;
+}
+
+.solutions-heading > p:last-child {
+  max-width: 54ch;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  --product-accent: #6d28d9;
+  position: relative;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(109, 40, 217, 0.14);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(150deg, #fff 35%, rgba(109, 40, 217, 0.045));
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.055);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.product-card::after {
+  position: absolute;
+  right: -2.5rem;
+  bottom: -3.5rem;
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  background: var(--product-glow, rgba(109, 40, 217, 0.09));
+  content: "";
+  pointer-events: none;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--product-accent), transparent 65%);
+  box-shadow: 0 20px 42px rgba(17, 24, 39, 0.11);
+}
+
+.product-card:hover::after {
+  transform: scale(1.25);
+}
+
+.product-card--inventory {
+  --product-accent: #2563eb;
+  --product-glow: rgba(37, 99, 235, 0.1);
+  background: linear-gradient(150deg, #fff 35%, rgba(37, 99, 235, 0.05));
+}
+
+.product-card--sports {
+  --product-accent: #16a34a;
+  --product-glow: rgba(22, 163, 74, 0.1);
+  background: linear-gradient(150deg, #fff 35%, rgba(22, 163, 74, 0.05));
+}
+
+.product-card--menu {
+  --product-accent: #ea580c;
+  --product-glow: rgba(234, 88, 12, 0.1);
+  background: linear-gradient(150deg, #fff 35%, rgba(234, 88, 12, 0.05));
+}
+
+.product-card-topline {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+
+.product-icon,
+.technology-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--product-accent), transparent 82%);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--product-accent), white 92%);
+  color: var(--product-accent);
+  font-size: 1.3rem;
+}
+
+.product-status {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--product-accent), white 92%);
+  color: var(--product-accent);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.product-card-title {
+  margin-bottom: 0.65rem;
+  color: #111827;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.product-card > p {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1.4rem;
+}
+
+.product-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  color: var(--product-accent);
+  font-weight: 800;
+}
+
+.product-link i {
+  transition: transform 0.2s ease;
+}
+
+.product-link:hover i {
+  transform: translateX(4px);
+}
+
 .stat-card,
 .feature-card,
 .pricing-card {
@@ -413,6 +564,33 @@ main {
 
 .feature-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.technology-card {
+  border-color: rgba(109, 40, 217, 0.12);
+  background: linear-gradient(145deg, #fff, #f7f8fc);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.045);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.technology-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(17, 24, 39, 0.09);
+}
+
+.technology-card .technology-icon {
+  --product-accent: #6d28d9;
+  margin-bottom: 1.2rem;
+}
+
+.technology-card h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+}
+
+.technology-card p {
+  margin: 0;
+  font-size: 0.94rem;
 }
 
 .pricing-grid {
@@ -874,6 +1052,7 @@ main {
 @media (max-width: 900px) {
   .hero-grid,
   .feature-grid,
+  .product-grid,
   .pricing-grid,
   .stats-grid,
   .clients-grid,
