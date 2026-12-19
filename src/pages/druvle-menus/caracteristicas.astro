@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Footer from "../../components/Footer.astro";
+import ContactSection from "../../components/ContactSection.astro";
+
+const features = [
+  { title: "Menú digital", text: "Organiza la oferta de productos de tu negocio en una experiencia clara para tus clientes." },
+  { title: "Conexión con inventario", text: "Relaciona los productos del menú con la operación y el control de existencias." },
+  { title: "Gestión de productos", text: "Mantén la información de tu oferta más organizada y fácil de actualizar." },
+  { title: "Visibilidad de la operación", text: "Consulta información útil para acompañar el servicio y tomar decisiones." },
+];
+---
+
+<BaseLayout
+  title="Características | Druvle Menú"
+  description="Conoce las características de Druvle Menú, una solución para organizar menús y conectarlos con el inventario."
+>
+  <SiteHeader />
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Druvle Menú · Características</p>
+          <h1>Una experiencia de menú conectada con tu operación.</h1>
+          <p>
+            Druvle Menú ayuda a presentar y gestionar la oferta de tu negocio,
+            conectando la experiencia de venta con la información de inventario.
+          </p>
+        </div>
+        <div class="feature-grid">
+          {features.map((feature) => (
+            <article class="feature-card">
+              <h2>{feature.title}</h2>
+              <p>{feature.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="hero-actions" style="justify-content:flex-start">
+          <a class="button button-dark" href="/druvle-menus/planes">Ver planes</a>
+        </div>
+      </div>
+    </section>
+    <ContactSection
+      title="Conoce Druvle Menú"
+      subtitle="Cuéntanos cómo funciona tu negocio y te ayudaremos a explorar si Druvle Menú encaja con tu operación."
+    />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Footer from "../../components/Footer.astro";
+import ContactSection from "../../components/ContactSection.astro";
+
+const features = [
+  { title: "Información centralizada", text: "Una propuesta para mantener más organizada la información de clubes, escuelas y espacios deportivos." },
+  { title: "Procesos más claros", text: "Estamos explorando cómo simplificar las tareas cotidianas de coordinación y administración." },
+  { title: "Diseñada para equipos", text: "Una experiencia que busca facilitar el trabajo entre responsables, entrenadores y colaboradores." },
+  { title: "En construcción", text: "Las funciones finales se definirán con organizaciones deportivas y sus necesidades reales." },
+];
+---
+
+<BaseLayout
+  title="Características | Druvle Deportes"
+  description="Explora la propuesta de características de Druvle Deportes, una solución de software en desarrollo para organizaciones deportivas."
+>
+  <SiteHeader />
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Druvle Deportes · Características</p>
+          <h1>Una propuesta digital pensada para la gestión deportiva.</h1>
+          <p>
+            Druvle Deportes está en desarrollo. Estas áreas representan la
+            dirección que estamos explorando; las funciones se ajustarán con
+            las organizaciones que participen en el proceso.
+          </p>
+        </div>
+        <div class="feature-grid">
+          {features.map((feature) => (
+            <article class="feature-card">
+              <h2>{feature.title}</h2>
+              <p>{feature.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="hero-actions" style="justify-content:flex-start">
+          <a class="button button-dark" href="/druvle-deportes/planes">Ver opciones de lanzamiento</a>
+        </div>
+      </div>
+    </section>
+    <ContactSection
+      title="¿Qué necesita tu organización deportiva?"
+      subtitle="Comparte tus ideas con nosotros para ayudarnos a dar forma a Druvle Deportes."
+    />
+  </main>
+  <Footer />
+</BaseLayout>

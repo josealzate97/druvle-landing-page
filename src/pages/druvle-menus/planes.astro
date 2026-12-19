@@ -8,36 +8,37 @@ const plans = [
   {
     name: "Esencial",
     price: "$19",
-    description: "Ideal para empezar a controlar inventario con orden.",
-    features: ["Hasta 3 usuarios", "Catálogo básico", "Alertas de stock bajo"],
+    description: "Para negocios que quieren organizar su menú y catálogo de productos.",
+    features: ["Gestión de productos", "Menú organizado", "Conexión con inventario"],
   },
   {
     name: "Crecimiento",
     price: "$49",
-    description: "El plan más completo para operaciones en expansión.",
+    description: "Para operaciones que buscan conectar mejor menú, productos e inventario.",
     featured: true,
     features: [
-      "Usuarios ilimitados",
-      "Reportes avanzados",
-      "Flujos de compras y ventas",
+      "Catálogo ampliado",
+      "Herramientas de gestión",
+      "Acompañamiento para crecer",
     ],
   },
   {
     name: "Empresa",
     price: "Custom",
-    description: "Para equipos que necesitan una implementación a medida.",
+    description: "Para negocios que requieren revisar sus necesidades con nuestro equipo.",
     features: [
       "Acompañamiento",
-      "Configuraciones especiales",
-      "Soporte prioritario",
+      "Revisión de requerimientos",
+      "Configuración a medida",
+      "Acompañamiento del equipo",
     ],
   },
 ];
 ---
 
 <BaseLayout
-  title="Planes | Druvle Menus"
-  description="Planes de Druvle Menus para inventario, con opciones para empezar rápido o escalar a una operación más compleja."
+  title="Planes | Druvle Menú"
+  description="Conoce las opciones de Druvle Menú para organizar productos y conectar tu menú con la operación."
 >
   <SiteHeader />
 
@@ -46,10 +47,10 @@ const plans = [
       <div class="container">
         <div class="section-title">
           <p class="eyebrow">Planes</p>
-          <h1>Elige el nivel de control que necesita tu inventario.</h1>
+          <h1>Encuentra la opción adecuada para tu operación.</h1>
           <p>
-            Una estructura simple de precios para que la landing convierta sin
-            distracciones y permita comparar con rapidez.
+            Revisa las alternativas y conversemos sobre cómo conectar tu menú
+            con la gestión de productos e inventario.
           </p>
         </div>
 
@@ -80,8 +81,8 @@ const plans = [
     </section>
 
     <ContactSection
-      title="Pide una propuesta para tu operación"
-      subtitle="Si manejas múltiples almacenes, sucursales o catálogos grandes, podemos ajustar el plan al flujo real de tu negocio."
+      title="Pide una propuesta para tu negocio"
+      subtitle="Cuéntanos cómo gestionas tu menú y tus productos para revisar qué opción se adapta mejor a tu operación."
       ctaLabel="Hablar con ventas"
     />
   </main>

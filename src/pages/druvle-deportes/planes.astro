@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Footer from "../../components/Footer.astro";
+import ContactSection from "../../components/ContactSection.astro";
+
+const options = [
+  { name: "Clubes", description: "Cuéntanos cómo coordinas las actividades y la administración de tu club." },
+  { name: "Escuelas deportivas", description: "Comparte los procesos que te gustaría simplificar en tu escuela." },
+  { name: "Espacios deportivos", description: "Hablemos de las necesidades de operación de tu organización." },
+];
+---
+
+<BaseLayout
+  title="Lanzamiento | Druvle Deportes"
+  description="Participa en el desarrollo de Druvle Deportes y comparte las necesidades de tu organización deportiva."
+>
+  <SiteHeader />
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <p class="eyebrow">Druvle Deportes · Próximamente</p>
+          <h1>Construyamos juntos una solución para el deporte.</h1>
+          <p>
+            Druvle Deportes todavía no tiene planes comerciales definidos.
+            Estamos conversando con organizaciones para entender sus
+            prioridades y preparar una propuesta que responda a ellas.
+          </p>
+        </div>
+        <div class="feature-grid">
+          {options.map((option) => (
+            <article class="feature-card">
+              <h2>{option.name}</h2>
+              <p>{option.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <ContactSection
+      title="Conoce primero Druvle Deportes"
+      subtitle="Déjanos tus datos y cuéntanos sobre tu organización para conversar sobre el lanzamiento."
+    />
+  </main>
+  <Footer />
+</BaseLayout>
