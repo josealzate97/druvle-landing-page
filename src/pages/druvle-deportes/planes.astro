@@ -6,16 +6,32 @@ import ContactSection from "../../components/ContactSection.astro";
 import ProductBreadcrumbs from "../../components/ProductBreadcrumbs.astro";
 import "../../styles/themes/deportes.css";
 
-const options = [
-  { name: "Clubes", description: "Cuéntanos cómo coordinas las actividades y la administración de tu club." },
-  { name: "Escuelas deportivas", description: "Comparte los procesos que te gustaría simplificar en tu escuela." },
-  { name: "Espacios deportivos", description: "Hablemos de las necesidades de operación de tu organización." },
+const plans = [
+  {
+    name: "Inicio",
+    price: "Por definir",
+    description: "Para organizaciones que quieren ordenar la gestión de sus actividades deportivas.",
+    features: ["Gestión de información", "Organización de actividades", "Propuesta inicial"],
+  },
+  {
+    name: "Crecimiento",
+    price: "Por definir",
+    description: "Para clubes y escuelas que necesitan coordinar mejor sus procesos.",
+    featured: true,
+    features: ["Todo lo de Inicio", "Seguimiento de actividades", "Configuración según el equipo"],
+  },
+  {
+    name: "Organización",
+    price: "A medida",
+    description: "Una propuesta para espacios deportivos con necesidades particulares.",
+    features: ["Revisión de requerimientos", "Alcance personalizado", "Acompañamiento del equipo"],
+  },
 ];
 ---
 
 <BaseLayout
-  title="Lanzamiento | Druvle Deportes"
-  description="Participa en el desarrollo de Druvle Deportes y comparte las necesidades de tu organización deportiva."
+  title="Planes | Druvle Deportes"
+  description="Conoce las propuestas provisionales de planes de Druvle Deportes para clubes, escuelas y organizaciones deportivas."
 >
   <SiteHeader />
   <main data-product-theme="deportes">
@@ -23,27 +39,35 @@ const options = [
       <div class="container">
         <ProductBreadcrumbs product="deportes" productLabel="Druvle Deportes" />
         <div class="section-title">
-          <p class="eyebrow">Druvle Deportes · Próximamente</p>
-          <h1>Construyamos juntos una solución para el deporte.</h1>
+          <p class="eyebrow">Planes provisionales</p>
+          <h1>Una propuesta inicial para cada organización deportiva.</h1>
           <p>
-            Druvle Deportes todavía no tiene planes comerciales definidos.
-            Estamos conversando con organizaciones para entender sus
-            prioridades y preparar una propuesta que responda a ellas.
+            Estamos definiendo el alcance y los precios junto a clubes,
+            escuelas y espacios deportivos. Estas opciones son orientativas y
+            pueden ajustarse a las necesidades de cada organización.
           </p>
         </div>
-        <div class="feature-grid">
-          {options.map((option) => (
-            <article class="feature-card">
-              <h2>{option.name}</h2>
-              <p>{option.description}</p>
+        <div class="pricing-grid">
+          {plans.map((plan) => (
+            <article class={`pricing-card ${plan.featured ? "featured" : ""}`}>
+              <p class="eyebrow">{plan.name}</p>
+              <h2 class="pricing-price">{plan.price}</h2>
+              <p>{plan.description}</p>
+              <ul>
+                {plan.features.map((feature) => <li>{feature}</li>)}
+              </ul>
+              <div class="hero-actions">
+                <a class="button button-dark" href="/#contacto">Conversar sobre este plan</a>
+              </div>
             </article>
           ))}
         </div>
       </div>
     </section>
     <ContactSection
-      title="Conoce primero Druvle Deportes"
-      subtitle="Déjanos tus datos y cuéntanos sobre tu organización para conversar sobre el lanzamiento."
+      title="Diseñemos el plan para tu organización"
+      subtitle="Cuéntanos qué tipo de organización deportiva tienes y qué necesitas gestionar."
+      ctaLabel="Hablar con el equipo"
     />
   </main>
   <Footer />
