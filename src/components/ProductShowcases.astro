@@ -1,0 +1,74 @@
+---
+const solutions = [
+  {
+    id: "erp",
+    number: "01",
+    name: "Druvle ERP",
+    category: "Inventario y operación",
+    title: "Cada movimiento, bajo control.",
+    description: "Ten una visión más clara de existencias, compras y movimientos para tomar decisiones con información confiable y mantener tu operación en marcha.",
+    benefits: ["Inventario centralizado", "Movimientos más visibles", "Decisiones con contexto"],
+    image: "/images/products/druvle-erp-showcase.png",
+    alt: "Tablet con panel de inventario junto a cajas y lector de códigos en un almacén",
+    href: "/druvle-erp",
+    link: "Conocer Druvle ERP",
+  },
+  {
+    id: "deportes",
+    number: "02",
+    name: "Druvle Deportes",
+    category: "Clubes y organizaciones deportivas",
+    title: "Más tiempo para el juego. Mejor organización para todos.",
+    description: "Una propuesta para ayudar a clubes y escuelas a coordinar actividades y tener a mano la información que necesita su equipo.",
+    benefits: ["Actividades coordinadas", "Información compartida", "Gestión pensada para tu equipo"],
+    image: "/images/products/druvle-deportes-showcase.png",
+    alt: "Equipo deportivo entrenando junto a una tablet con calendario de actividades",
+    href: "/druvle-deportes",
+    link: "Conocer Druvle Deportes",
+  },
+  {
+    id: "menus",
+    number: "03",
+    name: "Druvle Menú",
+    category: "Menú digital y productos",
+    title: "Tu propuesta, lista para abrir el apetito.",
+    description: "Presenta tus productos de forma clara y conecta la experiencia del menú con la gestión diaria de tu negocio.",
+    benefits: ["Oferta fácil de consultar", "Productos organizados", "Una experiencia más ágil"],
+    image: "/images/products/druvle-menu-showcase.png",
+    alt: "Teléfono con menú digital junto a un plato servido en un restaurante cálido",
+    href: "/druvle-menus",
+    link: "Conocer Druvle Menú",
+  },
+];
+---
+
+<section class="product-showcases" aria-label="Conoce lo que ofrece cada solución">
+  <div class="container">
+    <header class="showcases-heading">
+      <p class="eyebrow">Diseñadas para tu día a día</p>
+      <h2>Una solución para cada reto.</h2>
+      <p>Conoce cómo cada herramienta puede aportar claridad y ritmo a tu operación.</p>
+    </header>
+
+    <div class="showcase-list">
+      {solutions.map((solution) => (
+        <article class={`product-showcase product-showcase--${solution.id}`} id={`solucion-${solution.id}`}>
+          <div class="showcase-copy">
+            <p class="showcase-kicker"><span>{solution.number}</span>{solution.category}</p>
+            <h3>{solution.name}</h3>
+            <h4>{solution.title}</h4>
+            <p class="showcase-description">{solution.description}</p>
+            <a class="showcase-link" href={solution.href}>{solution.link}<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <figure class="showcase-image">
+            <img src={solution.image} alt={solution.alt} loading="lazy" />
+            <span class="showcase-image-glow" aria-hidden="true"></span>
+            <ul class="showcase-benefits" aria-label={`Aportes de ${solution.name}`}>
+              {solution.benefits.map((benefit) => <li><i class="fas fa-check" aria-hidden="true"></i>{benefit}</li>)}
+            </ul>
+          </figure>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
