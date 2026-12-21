@@ -48,7 +48,7 @@ const isProductArea = currentPath.startsWith("/druvle-");
         </button>
         <div class="nav-submenu" aria-label="Soluciones Druvle">
           {productItems.map((item) => (
-            <a class="nav-submenu-link" href={item.href} aria-current={currentPath.startsWith(item.href) ? "page" : undefined}>
+            <a class={`nav-submenu-link ${item.href === "/druvle-erp" ? "nav-submenu-link--blue" : item.href === "/druvle-deportes" ? "nav-submenu-link--green" : "nav-submenu-link--orange"}`} href={item.href} aria-current={currentPath.startsWith(item.href) ? "page" : undefined}>
               {item.label}
             </a>
           ))}
