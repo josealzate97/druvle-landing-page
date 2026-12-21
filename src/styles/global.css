@@ -1116,8 +1116,8 @@ main {
 .product-breadcrumb {
   width: fit-content;
   max-width: 100%;
-  margin-bottom: 1.8rem;
-  padding: 0.55rem 0.95rem;
+  margin-bottom: 2rem;
+  padding: 0.7rem 1.1rem;
   border: 1px solid var(--product-border, rgba(109, 40, 217, 0.2));
   border-radius: 999px;
   background: var(--brand);
@@ -1128,17 +1128,28 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 650;
+}
+
+.product-breadcrumb a,
+.product-breadcrumb li[aria-current="page"] > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-breadcrumb i {
+  font-size: 0.95rem;
 }
 
 .product-breadcrumb li + li::before {
   content: "/";
-  margin-right: 0.55rem;
+  margin-right: 0.7rem;
   color: rgba(255, 255, 255, 0.65);
 }
 
@@ -1242,6 +1253,15 @@ main[data-product-theme] .contact-submit:hover {
     overflow-y: auto;
     transform: translateX(105%);
     transition: transform 0.28s ease;
+  }
+
+  .product-breadcrumb {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .product-breadcrumb ol {
+    gap: 0.45rem;
+    font-size: 0.82rem;
   }
 
   .nav-menu.active {

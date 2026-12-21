@@ -12,12 +12,17 @@ const subpageLabels: Record<string, string> = {
   caracteristicas: "Características",
   planes: "Planes",
 };
+const productIcons: Record<Props["product"], string> = {
+  erp: "fa-boxes-stacked",
+  deportes: "fa-futbol",
+  menus: "fa-utensils",
+};
 const items = [
-  { label: "Inicio", href: "/" },
-  { label: "Productos", href: "/products" },
-  { label: productLabel, href: basePath },
+  { label: "Inicio", href: "/", icon: "fa-house" },
+  { label: "Productos", href: "/products", icon: "fa-layer-group" },
+  { label: productLabel, href: basePath, icon: productIcons[product] },
   ...(subpage && subpageLabels[subpage]
-    ? [{ label: subpageLabels[subpage], href: path }]
+    ? [{ label: subpageLabels[subpage], href: path, icon: subpage === "planes" ? "fa-list-check" : "fa-sliders" }]
     : []),
 ];
 ---
@@ -27,9 +32,9 @@ const items = [
     {items.map((item, index) => (
       <li aria-current={index === items.length - 1 ? "page" : undefined}>
         {index === items.length - 1 ? (
-          <span>{item.label}</span>
+          <span><i class={`fas ${item.icon}`} aria-hidden="true"></i>{item.label}</span>
         ) : (
-          <a href={item.href}>{item.label}</a>
+          <a href={item.href}><i class={`fas ${item.icon}`} aria-hidden="true"></i>{item.label}</a>
         )}
       </li>
     ))}
