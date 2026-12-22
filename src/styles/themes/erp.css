@@ -1,7 +1,32 @@
 main[data-product-theme="erp"] {
-  --brand: #2563eb;
-  --brand-2: #1d4ed8;
-  --product-soft: #eff6ff;
-  --product-border: rgba(37, 99, 235, 0.2);
-  --product-strong: #1e3a8a;
+  --druvle-erp-start: #063B66;
+  --druvle-erp-mid: #075985;
+  --druvle-erp-end: #123F78;
+  --druvle-erp-gradient: linear-gradient(120deg, var(--druvle-erp-start), var(--druvle-erp-mid) 52%, var(--druvle-erp-end));
+  --brand: var(--druvle-erp-start);
+  --brand-2: var(--druvle-erp-end);
+  --product-soft: #edf5fa;
+  --product-border: rgba(7, 89, 133, 0.2);
+  --product-strong: var(--druvle-erp-start);
+}
+
+main[data-product-theme="erp"] .hero,
+main[data-product-theme="erp"] .product-feature-icon,
+main[data-product-theme="erp"] .contact-form-intro,
+main[data-product-theme="erp"] .contact-submit {
+  background-image: var(--druvle-erp-gradient);
+}
+
+main[data-product-theme="erp"] .button-primary,
+main[data-product-theme="erp"] .button-secondary,
+main[data-product-theme="erp"] .showcase-link,
+main[data-product-theme="erp"] .feature-link {
+  background-image: var(--druvle-erp-gradient);
+}
+
+main[data-product-theme="erp"] .hero h1,
+main[data-product-theme="erp"] .section-title .eyebrow,
+main[data-product-theme="erp"] .feature-card i,
+main[data-product-theme="erp"] .pricing-card .price {
+  color: var(--druvle-erp-mid);
 }

@@ -472,9 +472,9 @@ main {
 }
 
 .product-card--inventory {
-  --product-accent: #2563eb;
-  --product-glow: rgba(37, 99, 235, 0.1);
-  background: linear-gradient(150deg, #fff 35%, rgba(37, 99, 235, 0.05));
+  --product-accent: #075985;
+  --product-glow: rgba(7, 89, 133, 0.1);
+  background: linear-gradient(150deg, #fff 35%, rgba(7, 89, 133, 0.05));
 }
 
 .product-card--sports {
@@ -624,6 +624,17 @@ main {
 
 .product-showcase:nth-child(even) .showcase-image {
   order: 1;
+}
+
+.product-showcase--erp .showcase-kicker,
+.product-showcase--erp .showcase-copy h3,
+.product-showcase--erp .showcase-link {
+  color: #075985;
+}
+
+.product-showcase--erp .showcase-kicker span,
+.product-showcase--erp .showcase-image-glow {
+  background: linear-gradient(120deg, #063B66, #075985 52%, #123F78);
 }
 
 .showcase-copy {
